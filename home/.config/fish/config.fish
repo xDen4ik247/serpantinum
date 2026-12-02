@@ -47,21 +47,23 @@ __serp_cached_init starship /usr/bin/starship starship init fish --print-full-in
 # ── Colors ─────────────────────────────────────────────────────────────────────
 # Named colors are the terminal's 16 palette slots, which the wallpaper theme rewrites, so the
 # command line recolors with the wallpaper. Global (not universal) so this file stays the source of truth.
+# Text only uses slots matugen keeps readable (≥ 5:1 on the background): cyan, magenta, brred,
+# brmagenta, brcyan and black are container tones (~1.7:1), so they only appear as backgrounds.
 set -g fish_color_normal normal
 set -g fish_color_command green --bold
-set -g fish_color_keyword magenta --bold
-set -g fish_color_param cyan
-set -g fish_color_option cyan
+set -g fish_color_keyword brgreen --bold
+set -g fish_color_param normal
+set -g fish_color_option blue
 set -g fish_color_quote yellow
-set -g fish_color_redirection magenta
-set -g fish_color_end magenta
+set -g fish_color_redirection brblack
+set -g fish_color_end brblack
 set -g fish_color_operator blue
 set -g fish_color_escape blue
 set -g fish_color_comment brblack --italics
 set -g fish_color_error red --bold
 set -g fish_color_valid_path --underline
 set -g fish_color_autosuggestion brblack     # palette "outline" grey; → or End accepts
-set -g fish_color_selection --background=brblack
+set -g fish_color_selection --background=cyan
 set -g fish_color_search_match --background=magenta brgreen --bold
 set -g fish_color_history_current --bold
 set -g fish_color_cancel red
